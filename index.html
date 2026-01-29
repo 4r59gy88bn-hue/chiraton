@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sheraton Annaba - Where Luxury Meets Comfort</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pastel-blue: #A8C5DA;
+      --honey-beige: #D4AF7A;
+      --pure-white: #FFFFFF;
+      --dark-text: #2C3E50;
+      --light-accent: #F5F7FA;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dark-text);
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 400px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(30px);
+      box-shadow: -10px 0 50px rgba(0, 0, 0, 0.15);
+      transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 1000;
+      overflow-y: auto;
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .sidebar-menu.active {
+      right: 0;
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .sidebar-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stagger-1 { animation-delay: 0.15s; }
+    .stagger-2 { animation-delay: 0.3s; }
+    .stagger-3 { animation-delay: 0.45s; }
+    .stagger-4 { animation-delay: 0.6s; }
+
+    .btn-luxury {
+      background: linear-gradient(135deg, rgba(168, 197, 218, 0.12), rgba(212, 175, 122, 0.12));
+      color: var(--dark-text);
+      padding: 16px 40px;
+      border: 1.5px solid rgba(168, 197, 218, 0.25);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      font-size: 13px;
+      border-radius: 2px;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-luxury::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(168, 197, 218, 0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-luxury:hover {
+      background: linear-gradient(135deg, rgba(168, 197, 218, 0.18), rgba(212, 175, 122, 0.18));
+      border-color: rgba(168, 197, 218, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(168, 197, 218, 0.15);
+    }
+
+    .btn-luxury:hover::before {
+      left: 100%;
+    }
+
+    .btn-luxury span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark-text);
+      padding: 16px 40px;
+      border: 1.5px solid rgba(168, 197, 218, 0.25);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      font-size: 13px;
+      border-radius: 2px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(168, 197, 218, 0.08);
+      border-color: rgba(168, 197, 218, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(168, 197, 218, 0.12);
+    }
+
+    .section-divider {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pastel-blue), var(--honey-beige), transparent);
+      margin: 30px auto;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-luxury {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(168, 197, 218, 0.2), rgba(212, 175, 122, 0.2));
+      border: 1px solid rgba(168, 197, 218, 0.3);
+      margin: 0 auto 24px;
+      transition: all 0.3s ease;
+    }
+
+    .icon-luxury:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 24px rgba(168, 197, 218, 0.3);
+    }
+
+    .booking-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+
+    .booking-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .booking-modal-content {
+      background: white;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .booking-modal.active .booking-modal-content {
+      transform: scale(1);
+    }
+
+    .hero-pattern {
+      background-image: 
+        linear-gradient(30deg, rgba(168, 197, 218, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(168, 197, 218, 0.05) 87.5%, rgba(168, 197, 218, 0.05)),
+        linear-gradient(150deg, rgba(168, 197, 218, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(168, 197, 218, 0.05) 87.5%, rgba(168, 197, 218, 0.05)),
+        linear-gradient(30deg, rgba(168, 197, 218, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(168, 197, 218, 0.05) 87.5%, rgba(168, 197, 218, 0.05)),
+        linear-gradient(150deg, rgba(168, 197, 218, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(168, 197, 218, 0.05) 87.5%, rgba(168, 197, 218, 0.05));
+      background-size: 80px 140px;
+      background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+    }
+
+    /* Gallery Styles */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      grid-auto-rows: 250px;
+    }
+
+    .gallery-item-large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item-wide {
+      grid-column: span 2;
+    }
+
+    .gallery-item-vertical {
+      grid-row: span 2;
+    }
+
+    .gallery-item-medium {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .gallery-item-small {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .gallery-frame {
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(168, 197, 218, 0.15);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .gallery-frame::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      border: 1px solid rgba(168, 197, 218, 0.1);
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-frame {
+      border-color: rgba(168, 197, 218, 0.3);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .gallery-item:hover .gallery-frame::before {
+      border-color: rgba(168, 197, 218, 0.25);
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-placeholder::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+      );
+      animation: galleryShine 3s ease-in-out infinite;
+    }
+
+    @keyframes galleryShine {
+      0% {
+        transform: translateX(-100%) translateY(-100%);
+      }
+      100% {
+        transform: translateX(100%) translateY(100%);
+      }
+    }
+
+    .gallery-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      filter: grayscale(20%) opacity(0.9);
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-icon {
+      transform: scale(1.15);
+      filter: grayscale(0%) opacity(1);
+    }
+
+    .gallery-caption {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--dark-text);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      opacity: 0.8;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar-menu {
+        width: 100%;
+        max-width: 340px;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 200px;
+      }
+      
+      .gallery-item-large,
+      .gallery-item-wide,
+      .gallery-item-vertical {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--pastel-blue);
+      box-shadow: 0 0 0 3px rgba(168, 197, 218, 0.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: var(--pure-white);"><!-- Sidebar Overlay -->
+   <div id="sidebar-overlay" class="sidebar-overlay"></div><!-- Sidebar Menu -->
+   <div id="sidebar-menu" class="sidebar-menu">
+    <div class="p-8"><button id="close-sidebar" class="text-3xl mb-12 hover:opacity-70 transition-opacity" style="color: var(--dark-text);">×</button>
+     <nav class="space-y-8"><a href="#home" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Home</a> <a href="#about" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">About</a> <a href="#rooms" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Rooms &amp; Suites</a> <a href="#services" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Services</a> <a href="#events" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Events</a> <a href="#gallery" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Gallery</a> <a href="#offers" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Offers</a> <a href="#reviews" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Reviews</a> <a href="#contact" class="sidebar-link block text-xl font-serif font-semibold tracking-wide hover:pl-4 transition-all duration-300" style="color: var(--dark-text);">Contact</a>
+     </nav>
+     <div class="mt-12 pt-8 border-t" style="border-color: rgba(168, 197, 218, 0.3);"><button id="book-now-sidebar" class="btn-luxury w-full"><span>Book Now</span></button>
+     </div>
+     <div class="mt-8 text-center">
+      <p class="text-sm mb-3" style="color: var(--dark-text); opacity: 0.7;">Follow Us</p>
+      <div class="flex justify-center space-x-4"><a href="#" class="hover:opacity-70 transition-opacity">
+        <svg width="24" height="24" fill="currentColor" style="color: var(--pastel-blue);"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg></a> <a href="#" class="hover:opacity-70 transition-opacity">
+        <svg width="24" height="24" fill="currentColor" style="color: var(--pastel-blue);"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a> <a href="#" class="hover:opacity-70 transition-opacity">
+        <svg width="24" height="24" fill="currentColor" style="color: var(--pastel-blue);"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+   </div><!-- Navigation -->
+   <nav id="main-nav" class="fixed w-full top-0 z-50 transition-all duration-300" style="background: rgba(255, 255, 255, 0.98);">
+    <div class="max-w-7xl mx-auto px-6 py-5">
+     <div class="flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+       <svg width="45" height="45" viewbox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="24" stroke="url(#grad1)" stroke-width="2" /> <path d="M25 10 L35 20 L35 38 L25 42 L15 38 L15 20 Z" fill="url(#grad2)" /> <defs>
+         <lineargradient id="grad1" x1="0" y1="0" x2="50" y2="50">
+          <stop offset="0%" style="stop-color:#A8C5DA" />
+          <stop offset="100%" style="stop-color:#D4AF7A" />
+         </lineargradient>
+         <lineargradient id="grad2" x1="15" y1="10" x2="35" y2="42">
+          <stop offset="0%" style="stop-color:#A8C5DA;stop-opacity:0.8" />
+          <stop offset="100%" style="stop-color:#D4AF7A;stop-opacity:0.8" />
+         </lineargradient>
+        </defs>
+       </svg><span class="font-serif text-2xl font-bold tracking-tight" style="color: var(--dark-text);">Sheraton Annaba</span>
+      </div><button id="menu-toggle" class="flex items-center space-x-2 text-sm font-semibold tracking-wider hover:opacity-70 transition-opacity" style="color: var(--dark-text);"> <span class="hidden md:inline">MENU</span>
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6" /> <line x1="3" y1="12" x2="21" y2="12" /> <line x1="3" y1="18" x2="21" y2="18" />
+       </svg></button>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="relative min-h-screen flex items-center justify-center hero-pattern" style="margin-top: 80px;">
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.08) 0%, rgba(212, 175, 122, 0.08) 100%);"></div>
+    <div class="relative z-10 text-center px-6 max-w-6xl mx-auto py-20">
+     <h1 id="hero-tagline" class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-8 fade-in" style="color: var(--dark-text); line-height: 1.1;">Where Luxury<br>
+      Meets Comfort</h1>
+     <div class="section-divider fade-in stagger-1"></div>
+     <p id="hero-subtitle" class="text-lg md:text-xl lg:text-2xl mb-16 fade-in stagger-2 font-light tracking-wide max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">Experience Mediterranean elegance on the shores of Annaba</p>
+     <div class="flex flex-wrap justify-center gap-6 fade-in stagger-3 mb-24"><button id="book-room-hero" class="btn-luxury"><span>Book a Room</span></button> <button class="btn-outline">Explore</button>
+     </div><!-- Features Grid -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 fade-in stagger-4">
+      <div class="text-center">
+       <div class="icon-luxury">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--pastel-blue);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+       </div>
+       <p class="font-semibold text-sm tracking-wide" style="color: var(--dark-text);">5-Star Luxury</p>
+      </div>
+      <div class="text-center">
+       <div class="icon-luxury">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--pastel-blue);"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" /> <circle cx="12" cy="12" r="3" />
+        </svg>
+       </div>
+       <p class="font-semibold text-sm tracking-wide" style="color: var(--dark-text);">Sea View</p>
+      </div>
+      <div class="text-center">
+       <div class="icon-luxury">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--pastel-blue);"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /> <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
+       </div>
+       <p class="font-semibold text-sm tracking-wide" style="color: var(--dark-text);">Business Events</p>
+      </div>
+      <div class="text-center">
+       <div class="icon-luxury">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--pastel-blue);"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+       </div>
+       <p class="font-semibold text-sm tracking-wide" style="color: var(--dark-text);">Premium Service</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Booking Modal -->
+   <div id="booking-modal" class="booking-modal">
+    <div class="booking-modal-content">
+     <div class="p-8 md:p-12">
+      <div class="flex justify-between items-start mb-8">
+       <div>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-3" style="color: var(--dark-text);">Reserve Your Stay</h2>
+        <p class="text-lg" style="color: var(--dark-text); opacity: 0.7;">Experience luxury and comfort at Sheraton Annaba</p>
+       </div><button id="close-booking" class="text-3xl hover:opacity-70 transition-opacity" style="color: var(--dark-text);">×</button>
+      </div>
+      <form id="booking-form" class="space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="guest-name">Full Name *</label> <input id="guest-name" type="text" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+        </div>
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="guest-email">Email Address *</label> <input id="guest-email" type="email" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="guest-phone">Phone Number *</label> <input id="guest-phone" type="tel" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+        </div>
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="guest-country">Country *</label> <input id="guest-country" type="text" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="check-in">Check-in Date *</label> <input id="check-in" type="date" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+        </div>
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="check-out">Check-out Date *</label> <input id="check-out" type="date" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+        </div>
+        <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="num-guests">Number of Guests *</label> <select id="num-guests" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required> <option value="">Select</option> <option value="1">1 Guest</option> <option value="2">2 Guests</option> <option value="3">3 Guests</option> <option value="4">4 Guests</option> <option value="5+">5+ Guests</option> </select>
+        </div>
+       </div>
+       <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="room-type">Room Type *</label> <select id="room-type" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required> <option value="">Select room type</option> <option value="deluxe" data-price="12000">Deluxe Room - City View (12,000 DA/night)</option> <option value="sea-view" data-price="18000">Sea View Suite (18,000 DA/night)</option> <option value="executive" data-price="25000">Executive Suite (25,000 DA/night)</option> <option value="presidential" data-price="45000">Presidential Suite (45,000 DA/night)</option> </select>
+       </div><!-- Price Summary -->
+       <div id="price-summary" class="hidden glass-card p-6 rounded-lg">
+        <h3 class="font-semibold text-lg mb-4" style="color: var(--dark-text);">Booking Summary</h3>
+        <div class="space-y-3 text-sm">
+         <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Room Type:</span> <span id="summary-room" class="font-semibold" style="color: var(--dark-text);">-</span>
+         </div>
+         <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Number of Guests:</span> <span id="summary-guests" class="font-semibold" style="color: var(--dark-text);">-</span>
+         </div>
+         <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Number of Nights:</span> <span id="summary-nights" class="font-semibold" style="color: var(--dark-text);">-</span>
+         </div>
+         <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Price per Night:</span> <span id="summary-price-per-night" class="font-semibold" style="color: var(--dark-text);">-</span>
+         </div>
+         <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Additional Guest Fee:</span> <span id="summary-guest-fee" class="font-semibold" style="color: var(--dark-text);">-</span>
+         </div>
+         <div class="h-px my-3" style="background: var(--pastel-blue); opacity: 0.3;"></div>
+         <div class="flex justify-between text-lg"><span class="font-bold" style="color: var(--dark-text);">Total Price:</span> <span id="summary-total" class="font-bold" style="color: var(--pastel-blue);">-</span>
+         </div>
+        </div>
+       </div>
+       <div><label class="block mb-2 font-semibold text-sm tracking-wide" style="color: var(--dark-text);" for="special-requests">Special Requests</label> <textarea id="special-requests" rows="4" class="w-full p-4 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" placeholder="Any special requirements or requests..."></textarea>
+       </div>
+       <div class="glass-card p-6 rounded-lg">
+        <div class="flex items-start space-x-3">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 mt-1" style="color: var(--pastel-blue);"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" />
+         </svg>
+         <div>
+          <p class="text-sm font-semibold mb-1" style="color: var(--dark-text);">Booking Policy</p>
+          <p class="text-sm" style="color: var(--dark-text); opacity: 0.7;">Free cancellation up to 24 hours before check-in. A confirmation email will be sent to your address within 2 hours.</p>
+         </div>
+        </div>
+       </div>
+       <div class="flex flex-col md:flex-row gap-4"><button type="submit" class="btn-luxury flex-1"><span>Confirm Reservation</span></button> <button type="button" id="cancel-booking" class="btn-outline flex-1">Cancel</button>
+       </div>
+      </form>
+      <div id="booking-success" class="hidden mt-8 p-6 rounded-lg text-center glass-card">
+       <svg width="64" height="64" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mx-auto mb-4" style="color: var(--pastel-blue);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+       </svg>
+       <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Reservation Confirmed!</h3>
+       <p class="text-lg mb-2" style="color: var(--dark-text); opacity: 0.8;">Thank you for choosing Sheraton Annaba</p>
+       <p class="text-sm" style="color: var(--dark-text); opacity: 0.6;">A confirmation email has been sent to your address.</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Note: All sections below are hidden from home page, accessible only via menu --> <!-- About Section -->
+   <section id="about" class="py-24 px-6 hidden" style="background: var(--light-accent);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="about-title" class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">About Sheraton Annaba</h2>
+     <div class="section-divider"></div>
+     <p id="about-description" class="text-center text-lg mb-16 max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">Nestled on the Mediterranean coast, Sheraton Annaba stands as a beacon of elegance and sophistication. Our commitment to excellence has made us the premier destination for discerning travelers and business professionals.</p>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="glass-card p-8 rounded-lg hover-lift text-center">
+       <div class="text-5xl font-serif font-bold mb-4" style="background: linear-gradient(135deg, var(--pastel-blue), var(--honey-beige)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        200+
+       </div>
+       <p class="text-lg font-semibold" style="color: var(--dark-text);">Luxury Rooms</p>
+      </div>
+      <div class="glass-card p-8 rounded-lg hover-lift text-center">
+       <div class="text-5xl font-serif font-bold mb-4" style="background: linear-gradient(135deg, var(--pastel-blue), var(--honey-beige)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        8
+       </div>
+       <p class="text-lg font-semibold" style="color: var(--dark-text);">Event Halls</p>
+      </div>
+      <div class="glass-card p-8 rounded-lg hover-lift text-center">
+       <div class="text-5xl font-serif font-bold mb-4" style="background: linear-gradient(135deg, var(--pastel-blue), var(--honey-beige)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        25
+       </div>
+       <p class="text-lg font-semibold" style="color: var(--dark-text);">Years Excellence</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Rooms Section -->
+   <section id="rooms" class="py-24 px-6 hidden" style="background: var(--pure-white);">
+    <div class="max-w-7xl mx-auto">
+     <h2 id="rooms-title" class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Rooms &amp; Suites</h2>
+     <div class="section-divider"></div>
+     <p class="text-center text-lg mb-16 max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">Discover your perfect sanctuary</p>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Deluxe Room -->
+      <div class="room-card glass-card rounded-lg overflow-hidden hover-lift">
+       <div class="h-64" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.3), rgba(212, 175, 122, 0.3)); display: flex; align-items: center; justify-content: center;">
+        <div class="text-6xl">
+         🛏️
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Deluxe Room</h3>
+        <p class="mb-4" style="color: var(--dark-text); opacity: 0.8;">35m² • City View • King Bed • Wi-Fi</p>
+        <div class="flex justify-between items-center mb-4"><span class="text-2xl font-bold" style="color: var(--pastel-blue);">12,000 DA</span> <span class="text-sm" style="color: var(--dark-text); opacity: 0.6;">/night</span>
+        </div><button class="btn-luxury w-full room-book-btn" data-room="deluxe" data-price="12000" data-name="Deluxe Room"><span>BOOK NOW</span></button>
+       </div><!-- Booking Form Dropdown -->
+       <div class="room-booking-form hidden" style="border-top: 2px solid rgba(168, 197, 218, 0.2);">
+        <div class="p-6 space-y-4" style="background: rgba(245, 247, 250, 0.5);">
+         <h4 class="font-semibold text-lg mb-4" style="color: var(--dark-text);">Complete Your Reservation</h4>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Full Name *</label> <input type="text" class="room-guest-name w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Email *</label> <input type="email" class="room-guest-email w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Phone *</label> <input type="tel" class="room-guest-phone w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Check-in *</label> <input type="date" class="room-check-in w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+          </div>
+          <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Check-out *</label> <input type="date" class="room-check-out w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+          </div>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Guests *</label> <select class="room-num-guests w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required> <option value="">Select number</option> <option value="1">1 Guest</option> <option value="2">2 Guests</option> <option value="3">3 Guests</option> <option value="4">4 Guests</option> <option value="5">5+ Guests</option> </select>
+         </div><!-- Price Summary -->
+         <div class="room-price-summary hidden glass-card p-4 rounded-lg">
+          <div class="space-y-2 text-sm">
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Nights:</span> <span class="room-nights font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Guests:</span> <span class="room-guests font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Room Total:</span> <span class="room-subtotal font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Extra Guests:</span> <span class="room-guest-fee font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="h-px my-2" style="background: var(--pastel-blue); opacity: 0.3;"></div>
+           <div class="flex justify-between text-base"><span class="font-bold" style="color: var(--dark-text);">Total:</span> <span class="room-total font-bold" style="color: var(--pastel-blue);">-</span>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3 pt-2"><button class="room-confirm-btn btn-luxury flex-1" disabled style="opacity: 0.5;"><span>Confirm</span></button> <button class="room-cancel-btn btn-outline flex-1">Cancel</button>
+         </div>
+        </div>
+       </div>
+      </div><!-- Sea View Suite -->
+      <div class="room-card glass-card rounded-lg overflow-hidden hover-lift">
+       <div class="h-64" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.3), rgba(212, 175, 122, 0.3)); display: flex; align-items: center; justify-content: center;">
+        <div class="text-6xl">
+         🌊
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Sea View Suite</h3>
+        <p class="mb-4" style="color: var(--dark-text); opacity: 0.8;">55m² • Sea View • King Bed • Balcony</p>
+        <div class="flex justify-between items-center mb-4"><span class="text-2xl font-bold" style="color: var(--pastel-blue);">18,000 DA</span> <span class="text-sm" style="color: var(--dark-text); opacity: 0.6;">/night</span>
+        </div><button class="btn-luxury w-full room-book-btn" data-room="sea-view" data-price="18000" data-name="Sea View Suite"><span>BOOK NOW</span></button>
+       </div><!-- Booking Form Dropdown -->
+       <div class="room-booking-form hidden" style="border-top: 2px solid rgba(168, 197, 218, 0.2);">
+        <div class="p-6 space-y-4" style="background: rgba(245, 247, 250, 0.5);">
+         <h4 class="font-semibold text-lg mb-4" style="color: var(--dark-text);">Complete Your Reservation</h4>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Full Name *</label> <input type="text" class="room-guest-name w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Email *</label> <input type="email" class="room-guest-email w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Phone *</label> <input type="tel" class="room-guest-phone w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Check-in *</label> <input type="date" class="room-check-in w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+          </div>
+          <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Check-out *</label> <input type="date" class="room-check-out w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+          </div>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Guests *</label> <select class="room-num-guests w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required> <option value="">Select number</option> <option value="1">1 Guest</option> <option value="2">2 Guests</option> <option value="3">3 Guests</option> <option value="4">4 Guests</option> <option value="5">5+ Guests</option> </select>
+         </div><!-- Price Summary -->
+         <div class="room-price-summary hidden glass-card p-4 rounded-lg">
+          <div class="space-y-2 text-sm">
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Nights:</span> <span class="room-nights font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Guests:</span> <span class="room-guests font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Room Total:</span> <span class="room-subtotal font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Extra Guests:</span> <span class="room-guest-fee font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="h-px my-2" style="background: var(--pastel-blue); opacity: 0.3;"></div>
+           <div class="flex justify-between text-base"><span class="font-bold" style="color: var(--dark-text);">Total:</span> <span class="room-total font-bold" style="color: var(--pastel-blue);">-</span>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3 pt-2"><button class="room-confirm-btn btn-luxury flex-1" disabled style="opacity: 0.5;"><span>Confirm</span></button> <button class="room-cancel-btn btn-outline flex-1">Cancel</button>
+         </div>
+        </div>
+       </div>
+      </div><!-- Executive Suite -->
+      <div class="room-card glass-card rounded-lg overflow-hidden hover-lift">
+       <div class="h-64" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.3), rgba(212, 175, 122, 0.3)); display: flex; align-items: center; justify-content: center;">
+        <div class="text-6xl">
+         💎
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Executive Suite</h3>
+        <p class="mb-4" style="color: var(--dark-text); opacity: 0.8;">85m² • Premium View • Living Area</p>
+        <div class="flex justify-between items-center mb-4"><span class="text-2xl font-bold" style="color: var(--pastel-blue);">25,000 DA</span> <span class="text-sm" style="color: var(--dark-text); opacity: 0.6;">/night</span>
+        </div><button class="btn-luxury w-full room-book-btn" data-room="executive" data-price="25000" data-name="Executive Suite"><span>BOOK NOW</span></button>
+       </div><!-- Booking Form Dropdown -->
+       <div class="room-booking-form hidden" style="border-top: 2px solid rgba(168, 197, 218, 0.2);">
+        <div class="p-6 space-y-4" style="background: rgba(245, 247, 250, 0.5);">
+         <h4 class="font-semibold text-lg mb-4" style="color: var(--dark-text);">Complete Your Reservation</h4>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Full Name *</label> <input type="text" class="room-guest-name w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Email *</label> <input type="email" class="room-guest-email w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Phone *</label> <input type="tel" class="room-guest-phone w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+         </div>
+         <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Check-in *</label> <input type="date" class="room-check-in w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+          </div>
+          <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Check-out *</label> <input type="date" class="room-check-out w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required>
+          </div>
+         </div>
+         <div><label class="block mb-2 text-sm font-medium" style="color: var(--dark-text);">Guests *</label> <select class="room-num-guests w-full p-3 rounded-lg border-2 transition-all" style="border-color: #e5e7eb; background: white;" required> <option value="">Select number</option> <option value="1">1 Guest</option> <option value="2">2 Guests</option> <option value="3">3 Guests</option> <option value="4">4 Guests</option> <option value="5">5+ Guests</option> </select>
+         </div><!-- Price Summary -->
+         <div class="room-price-summary hidden glass-card p-4 rounded-lg">
+          <div class="space-y-2 text-sm">
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Nights:</span> <span class="room-nights font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Guests:</span> <span class="room-guests font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Room Total:</span> <span class="room-subtotal font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="flex justify-between"><span style="color: var(--dark-text); opacity: 0.8;">Extra Guests:</span> <span class="room-guest-fee font-semibold" style="color: var(--dark-text);">-</span>
+           </div>
+           <div class="h-px my-2" style="background: var(--pastel-blue); opacity: 0.3;"></div>
+           <div class="flex justify-between text-base"><span class="font-bold" style="color: var(--dark-text);">Total:</span> <span class="room-total font-bold" style="color: var(--pastel-blue);">-</span>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3 pt-2"><button class="room-confirm-btn btn-luxury flex-1" disabled style="opacity: 0.5;"><span>Confirm</span></button> <button class="room-cancel-btn btn-outline flex-1">Cancel</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="services" class="py-24 px-6 hidden" style="background: var(--light-accent);">
+    <div class="max-w-7xl mx-auto">
+     <h2 id="services-title" class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Dining &amp; Services</h2>
+     <div class="section-divider"></div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+      <div class="card-glass p-6 rounded-lg hover-lift">
+       <div class="text-5xl mb-4">
+        🍽️
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">Mediterranean Restaurant</h3>
+       <p class="mb-2" style="color: var(--dark-text); opacity: 0.8;">Fine dining with sea views</p>
+       <p class="text-sm" style="color: var(--honey-beige);">Open: 7:00 AM - 11:00 PM</p>
+      </div>
+      <div class="card-glass p-6 rounded-lg hover-lift">
+       <div class="text-5xl mb-4">
+        ☕
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">Luxury Café</h3>
+       <p class="mb-2" style="color: var(--dark-text); opacity: 0.8;">Premium coffee &amp; pastries</p>
+       <p class="text-sm" style="color: var(--honey-beige);">Open: 6:00 AM - 10:00 PM</p>
+      </div>
+      <div class="card-glass p-6 rounded-lg hover-lift">
+       <div class="text-5xl mb-4">
+        💆
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">Wellness Spa</h3>
+       <p class="mb-2" style="color: var(--dark-text); opacity: 0.8;">Rejuvenating treatments</p>
+       <p class="text-sm" style="color: var(--honey-beige);">Open: 9:00 AM - 9:00 PM</p>
+      </div>
+      <div class="card-glass p-6 rounded-lg hover-lift">
+       <div class="text-5xl mb-4">
+        🏋️
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">Fitness Center</h3>
+       <p class="mb-2" style="color: var(--dark-text); opacity: 0.8;">State-of-the-art equipment</p>
+       <p class="text-sm" style="color: var(--honey-beige);">Open: 24/7</p>
+      </div>
+      <div class="card-glass p-6 rounded-lg hover-lift">
+       <div class="text-5xl mb-4">
+        🏊
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">Infinity Pool</h3>
+       <p class="mb-2" style="color: var(--dark-text); opacity: 0.8;">Overlooking the Mediterranean</p>
+       <p class="text-sm" style="color: var(--honey-beige);">Open: 7:00 AM - 8:00 PM</p>
+      </div>
+      <div class="card-glass p-6 rounded-lg hover-lift">
+       <div class="text-5xl mb-4">
+        ��
+       </div>
+       <h3 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">Airport Transfer</h3>
+       <p class="mb-2" style="color: var(--dark-text); opacity: 0.8;">Luxury car service</p>
+       <p class="text-sm" style="color: var(--honey-beige);">Available 24/7</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Events Section -->
+   <section id="events" class="py-24 px-6 hidden" style="background: var(--pure-white);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="events-title" class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Meetings &amp; Events</h2>
+     <div class="section-divider"></div>
+     <p class="text-center text-lg mb-16 max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">Host unforgettable events in our world-class facilities</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <div class="card-glass p-8 rounded-lg hover-lift">
+       <h3 class="font-serif text-2xl font-bold mb-4" style="color: var(--dark-text);">Grand Ballroom</h3>
+       <ul class="space-y-2 mb-6" style="color: var(--dark-text); opacity: 0.8;">
+        <li>✓ Capacity: 500 guests</li>
+        <li>✓ Professional sound system</li>
+        <li>✓ LED screens</li>
+        <li>✓ High-speed Wi-Fi</li>
+        <li>✓ Adjustable lighting</li>
+       </ul>
+      </div>
+      <div class="card-glass p-8 rounded-lg hover-lift">
+       <h3 class="font-serif text-2xl font-bold mb-4" style="color: var(--dark-text);">Executive Boardrooms</h3>
+       <ul class="space-y-2 mb-6" style="color: var(--dark-text); opacity: 0.8;">
+        <li>✓ Capacity: 20-50 guests</li>
+        <li>✓ Video conferencing</li>
+        <li>✓ Smart screens</li>
+        <li>✓ Private catering</li>
+        <li>✓ Business center access</li>
+       </ul>
+      </div>
+     </div><!-- Quote Form -->
+     <div class="card-glass p-8 rounded-lg max-w-2xl mx-auto">
+      <h3 class="font-serif text-2xl font-bold text-center mb-6" style="color: var(--dark-text);">Request a Quote</h3>
+      <form id="quote-form" class="space-y-4">
+       <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="company-name">Company Name</label> <input id="company-name" type="text" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required>
+       </div>
+       <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="event-type">Event Type</label> <select id="event-type" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required> <option value="">Select event type</option> <option value="conference">Conference</option> <option value="meeting">Business Meeting</option> <option value="wedding">Wedding</option> <option value="other">Other</option> </select>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="attendees">Number of Attendees</label> <input id="attendees" type="number" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required>
+        </div>
+        <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="event-date">Event Date</label> <input id="event-date" type="date" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required>
+        </div>
+       </div>
+       <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="message">Additional Details</label> <textarea id="message" rows="4" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);"></textarea>
+       </div><button type="submit" class="btn-primary w-full"><span>SUBMIT REQUEST</span></button>
+      </form>
+      <div id="quote-success" class="hidden mt-4 p-4 rounded text-center" style="background: rgba(168, 197, 218, 0.2); color: var(--dark-text);">
+       Thank you! We'll contact you within 24 hours.
+      </div>
+     </div>
+    </div>
+   </section><!-- Gallery Section -->
+   <section id="gallery" class="py-24 px-6 hidden" style="background: var(--pure-white);">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Gallery</h2>
+     <div class="section-divider"></div>
+     <p class="text-center text-lg mb-16 max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">Explore the beauty of Sheraton Annaba</p>
+     <div class="gallery-grid"><!-- Large Featured Image -->
+      <div class="gallery-item gallery-item-large hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.2), rgba(212, 175, 122, 0.2));">
+         <div class="gallery-icon">
+          🏨
+         </div>
+         <p class="gallery-caption">Hotel Exterior</p>
+        </div>
+       </div>
+      </div><!-- Medium Image -->
+      <div class="gallery-item gallery-item-medium hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.2), rgba(168, 197, 218, 0.2));">
+         <div class="gallery-icon">
+          🛏️
+         </div>
+         <p class="gallery-caption">Luxury Suite</p>
+        </div>
+       </div>
+      </div><!-- Small Image -->
+      <div class="gallery-item gallery-item-small hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.25), rgba(212, 175, 122, 0.15));">
+         <div class="gallery-icon">
+          🌊
+         </div>
+         <p class="gallery-caption">Sea View</p>
+        </div>
+       </div>
+      </div><!-- Medium Vertical -->
+      <div class="gallery-item gallery-item-vertical hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.25), rgba(168, 197, 218, 0.2));">
+         <div class="gallery-icon">
+          🏊
+         </div>
+         <p class="gallery-caption">Pool Area</p>
+        </div>
+       </div>
+      </div><!-- Small Image -->
+      <div class="gallery-item gallery-item-small hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.2), rgba(212, 175, 122, 0.25));">
+         <div class="gallery-icon">
+          🍽️
+         </div>
+         <p class="gallery-caption">Restaurant</p>
+        </div>
+       </div>
+      </div><!-- Wide Image -->
+      <div class="gallery-item gallery-item-wide hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.2), rgba(168, 197, 218, 0.2));">
+         <div class="gallery-icon">
+          🎭
+         </div>
+         <p class="gallery-caption">Event Hall</p>
+        </div>
+       </div>
+      </div><!-- Small Image -->
+      <div class="gallery-item gallery-item-small hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.15), rgba(212, 175, 122, 0.25));">
+         <div class="gallery-icon">
+          💆
+         </div>
+         <p class="gallery-caption">Spa</p>
+        </div>
+       </div>
+      </div><!-- Medium Image -->
+      <div class="gallery-item gallery-item-medium hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.15), rgba(168, 197, 218, 0.25));">
+         <div class="gallery-icon">
+          ☕
+         </div>
+         <p class="gallery-caption">Café</p>
+        </div>
+       </div>
+      </div><!-- Small Image -->
+      <div class="gallery-item gallery-item-small hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.2), rgba(212, 175, 122, 0.2));">
+         <div class="gallery-icon">
+          🌅
+         </div>
+         <p class="gallery-caption">Sunset View</p>
+        </div>
+       </div>
+      </div><!-- Wide Image -->
+      <div class="gallery-item gallery-item-wide hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.25), rgba(168, 197, 218, 0.15));">
+         <div class="gallery-icon">
+          🏖️
+         </div>
+         <p class="gallery-caption">Beach Access</p>
+        </div>
+       </div>
+      </div><!-- Medium Vertical -->
+      <div class="gallery-item gallery-item-vertical hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.25), rgba(212, 175, 122, 0.2));">
+         <div class="gallery-icon">
+          🏋️
+         </div>
+         <p class="gallery-caption">Fitness Center</p>
+        </div>
+       </div>
+      </div><!-- Small Image -->
+      <div class="gallery-item gallery-item-small hover-lift">
+       <div class="gallery-frame">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.2), rgba(168, 197, 218, 0.25));">
+         <div class="gallery-icon">
+          🛎️
+         </div>
+         <p class="gallery-caption">Reception</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Offers Section -->
+   <section id="offers" class="py-24 px-6 hidden" style="background: var(--light-accent);">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Special Offers</h2>
+     <div class="section-divider"></div>
+     <p class="text-center text-lg mb-16 max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">Exclusive deals for your perfect stay</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="glass-card rounded-lg overflow-hidden hover-lift">
+       <div class="h-48" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.3), rgba(212, 175, 122, 0.3)); display: flex; align-items: center; justify-content: center;">
+        <div class="text-6xl">
+         🌙
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="inline-block px-4 py-1 mb-4 text-xs font-semibold rounded" style="background: rgba(168, 197, 218, 0.15); color: var(--pastel-blue);">
+         LIMITED TIME
+        </div>
+        <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Weekend Escape</h3>
+        <p class="mb-4 text-sm" style="color: var(--dark-text); opacity: 0.8;">Book 2 nights, get 1 night free. Valid for Friday-Sunday stays.</p>
+        <div class="flex items-baseline mb-4"><span class="text-3xl font-bold" style="color: var(--pastel-blue);">25% OFF</span>
+        </div><button class="btn-luxury w-full"><span>Book Offer</span></button>
+       </div>
+      </div>
+      <div class="glass-card rounded-lg overflow-hidden hover-lift">
+       <div class="h-48" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.3), rgba(168, 197, 218, 0.3)); display: flex; align-items: center; justify-content: center;">
+        <div class="text-6xl">
+         💑
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="inline-block px-4 py-1 mb-4 text-xs font-semibold rounded" style="background: rgba(212, 175, 122, 0.15); color: var(--honey-beige);">
+         ROMANTIC
+        </div>
+        <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Honeymoon Package</h3>
+        <p class="mb-4 text-sm" style="color: var(--dark-text); opacity: 0.8;">Includes sea view suite, spa treatments, and romantic dinner.</p>
+        <div class="flex items-baseline mb-4"><span class="text-3xl font-bold" style="color: var(--honey-beige);">30% OFF</span>
+        </div><button class="btn-luxury w-full"><span>Book Offer</span></button>
+       </div>
+      </div>
+      <div class="glass-card rounded-lg overflow-hidden hover-lift">
+       <div class="h-48" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.3), rgba(212, 175, 122, 0.3)); display: flex; align-items: center; justify-content: center;">
+        <div class="text-6xl">
+         💼
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="inline-block px-4 py-1 mb-4 text-xs font-semibold rounded" style="background: rgba(168, 197, 218, 0.15); color: var(--pastel-blue);">
+         BUSINESS
+        </div>
+        <h3 class="font-serif text-2xl font-bold mb-3" style="color: var(--dark-text);">Corporate Rate</h3>
+        <p class="mb-4 text-sm" style="color: var(--dark-text); opacity: 0.8;">Special rates for business travelers. Includes meeting room access.</p>
+        <div class="flex items-baseline mb-4"><span class="text-3xl font-bold" style="color: var(--pastel-blue);">20% OFF</span>
+        </div><button class="btn-luxury w-full"><span>Book Offer</span></button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Reviews Section -->
+   <section id="reviews" class="py-24 px-6 hidden" style="background: var(--pure-white);">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Guest Reviews</h2>
+     <div class="section-divider"></div>
+     <p class="text-center text-lg mb-16 max-w-3xl mx-auto" style="color: var(--dark-text); opacity: 0.8;">What our guests say about us</p>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="glass-card p-8 rounded-lg hover-lift">
+       <div class="flex mb-4"><span style="color: var(--honey-beige); font-size: 20px;">⭐⭐⭐⭐⭐</span>
+       </div>
+       <p class="mb-6 text-sm leading-relaxed" style="color: var(--dark-text); opacity: 0.8;">"Absolutely stunning hotel with breathtaking views. The service was impeccable and the rooms were luxurious. Will definitely return!"</p>
+       <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.2), rgba(212, 175, 122, 0.2));">
+         👤
+        </div>
+        <div class="ml-4">
+         <p class="font-semibold" style="color: var(--dark-text);">Sarah M.</p>
+         <p class="text-xs" style="color: var(--dark-text); opacity: 0.6;">Paris, France</p>
+        </div>
+       </div>
+      </div>
+      <div class="glass-card p-8 rounded-lg hover-lift">
+       <div class="flex mb-4"><span style="color: var(--honey-beige); font-size: 20px;">⭐⭐⭐⭐⭐</span>
+       </div>
+       <p class="mb-6 text-sm leading-relaxed" style="color: var(--dark-text); opacity: 0.8;">"Perfect location for business meetings. The conference facilities are top-notch and the staff went above and beyond."</p>
+       <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, rgba(212, 175, 122, 0.2), rgba(168, 197, 218, 0.2));">
+         👤
+        </div>
+        <div class="ml-4">
+         <p class="font-semibold" style="color: var(--dark-text);">Ahmed K.</p>
+         <p class="text-xs" style="color: var(--dark-text); opacity: 0.6;">Dubai, UAE</p>
+        </div>
+       </div>
+      </div>
+      <div class="glass-card p-8 rounded-lg hover-lift">
+       <div class="flex mb-4"><span style="color: var(--honey-beige); font-size: 20px;">⭐⭐⭐⭐⭐</span>
+       </div>
+       <p class="mb-6 text-sm leading-relaxed" style="color: var(--dark-text); opacity: 0.8;">"Our honeymoon was magical thanks to Sheraton Annaba. The romantic dinner by the sea was unforgettable!"</p>
+       <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, rgba(168, 197, 218, 0.2), rgba(212, 175, 122, 0.2));">
+         👤
+        </div>
+        <div class="ml-4">
+         <p class="font-semibold" style="color: var(--dark-text);">Lisa &amp; Marco</p>
+         <p class="text-xs" style="color: var(--dark-text); opacity: 0.6;">Rome, Italy</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-24 px-6 hidden" style="background: var(--light-accent);">
+    <div class="max-w-6xl mx-auto">
+     <h2 id="contact-title" class="font-serif text-4xl md:text-5xl font-bold text-center mb-6" style="color: var(--dark-text);">Contact Us</h2>
+     <div class="section-divider"></div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-16">
+      <div class="card-glass p-8 rounded-lg">
+       <h3 class="font-serif text-2xl font-bold mb-6" style="color: var(--dark-text);">Get in Touch</h3>
+       <form id="contact-form" class="space-y-4">
+        <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="contact-name">Name</label> <input id="contact-name" type="text" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required>
+        </div>
+        <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="contact-email">Email</label> <input id="contact-email" type="email" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required>
+        </div>
+        <div><label class="block mb-2 font-medium" style="color: var(--dark-text);" for="contact-message">Message</label> <textarea id="contact-message" rows="4" class="w-full p-3 rounded border" style="border-color: var(--pastel-blue);" required></textarea>
+        </div><button type="submit" class="btn-primary w-full"><span>SEND MESSAGE</span></button>
+       </form>
+       <div id="contact-success" class="hidden mt-4 p-4 rounded text-center" style="background: rgba(168, 197, 218, 0.2); color: var(--dark-text);">
+        Message sent successfully! We'll respond soon.
+       </div>
+      </div>
+      <div class="space-y-6">
+       <div class="card-glass p-6 rounded-lg">
+        <div class="flex items-start space-x-4">
+         <div class="text-3xl" style="color: var(--pastel-blue);">
+          📍
+         </div>
+         <div>
+          <h4 class="font-bold mb-2" style="color: var(--dark-text);">Address</h4>
+          <p style="color: var(--dark-text); opacity: 0.8;">Corniche Road, Annaba 23000<br>
+           Algeria</p>
+         </div>
+        </div>
+       </div>
+       <div class="card-glass p-6 rounded-lg">
+        <div class="flex items-start space-x-4">
+         <div class="text-3xl" style="color: var(--pastel-blue);">
+          📞
+         </div>
+         <div>
+          <h4 class="font-bold mb-2" style="color: var(--dark-text);">Phone</h4>
+          <p style="color: var(--dark-text); opacity: 0.8;">+213 38 86 65 00<br>
+           Available 24/7</p>
+         </div>
+        </div>
+       </div>
+       <div class="card-glass p-6 rounded-lg">
+        <div class="flex items-start space-x-4">
+         <div class="text-3xl" style="color: var(--pastel-blue);">
+          ✉️
+         </div>
+         <div>
+          <h4 class="font-bold mb-2" style="color: var(--dark-text);">Email</h4>
+          <p style="color: var(--dark-text); opacity: 0.8;">reservations@sheratonannaba.com<br>
+           events@sheratonannaba.com</p>
+         </div>
+        </div>
+       </div>
+       <div class="card-glass p-6 rounded-lg">
+        <h4 class="font-bold mb-4" style="color: var(--dark-text);">Follow Us</h4>
+        <div class="flex space-x-4"><a href="#" class="text-3xl hover:opacity-70 transition-opacity" style="color: var(--pastel-blue);">📘</a> <a href="#" class="text-3xl hover:opacity-70 transition-opacity" style="color: var(--pastel-blue);">📷</a> <a href="#" class="text-3xl hover:opacity-70 transition-opacity" style="color: var(--pastel-blue);">🐦</a> <a href="#" class="text-3xl hover:opacity-70 transition-opacity" style="color: var(--pastel-blue);">💼</a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-6" style="background: var(--dark-text); color: var(--pure-white);">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="font-serif text-2xl font-bold mb-4">
+      Sheraton Annaba
+     </div>
+     <p class="mb-6 opacity-80">Where Luxury Meets Comfort</p>
+     <p class="text-sm opacity-60">© 2024 Sheraton Annaba. All rights reserved. Part of Marriott International.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Google Sheets Configuration - Replace with your actual URLs
+    const GOOGLE_SHEETS_CONFIG = {
+      bookingFormUrl: 'YOUR_BOOKING_FORM_SCRIPT_URL_HERE',
+      eventsFormUrl: 'YOUR_EVENTS_FORM_SCRIPT_URL_HERE',
+      contactFormUrl: 'YOUR_CONTACT_FORM_SCRIPT_URL_HERE'
+    };
+
+    // Function to send data to Google Sheets
+    async function sendToGoogleSheets(url, data) {
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+        return { success: true };
+      } catch (error) {
+        console.error('Error sending to Google Sheets:', error);
+        return { success: false, error };
+      }
+    }
+
+    const defaultConfig = {
+      background_color: '#FFFFFF',
+      surface_color: '#F5F7FA',
+      text_color: '#2C3E50',
+      primary_action_color: '#A8C5DA',
+      secondary_action_color: '#D4AF7A',
+      font_family: 'Cormorant Garamond',
+      font_size: 16,
+      hero_tagline: 'Where Luxury Meets Comfort',
+      hero_subtitle: 'Experience Mediterranean elegance on the shores of Annaba',
+      about_title: 'About Sheraton Annaba',
+      about_description: 'Nestled on the Mediterranean coast, Sheraton Annaba stands as a beacon of elegance and sophistication. Our commitment to excellence has made us the premier destination for discerning travelers and business professionals.',
+      rooms_title: 'Rooms & Suites',
+      services_title: 'Dining & Services',
+      events_title: 'Meetings & Events',
+      contact_title: 'Contact Us'
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const serifFontStack = `'${customFont}', serif`;
+      const sansFontStack = `'Montserrat', sans-serif`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      // Background colors
+      document.getElementById('app-wrapper').style.background = config.background_color || defaultConfig.background_color;
+      
+      // Apply colors to sections
+      const aboutSection = document.getElementById('about');
+      const servicesSection = document.getElementById('services');
+      const contactSection = document.getElementById('contact');
+      
+      if (aboutSection) aboutSection.style.background = config.surface_color || defaultConfig.surface_color;
+      if (servicesSection) servicesSection.style.background = config.surface_color || defaultConfig.surface_color;
+      if (contactSection) contactSection.style.background = config.surface_color || defaultConfig.surface_color;
+
+      // Update text colors
+      document.querySelectorAll('h1, h2, h3, h4, p, a, label, li, div').forEach(el => {
+        if (!el.style.color || el.style.color.includes('var(--dark-text)')) {
+          el.style.color = config.text_color || defaultConfig.text_color;
+        }
+      });
+
+      // Update button colors
+      document.querySelectorAll('.btn-primary').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${config.primary_action_color || defaultConfig.primary_action_color}, ${config.secondary_action_color || defaultConfig.secondary_action_color})`;
+      });
+
+      // Apply font family to serif elements
+      document.querySelectorAll('.font-serif').forEach(el => {
+        el.style.fontFamily = serifFontStack;
+      });
+
+      // Apply font sizes
+      document.querySelectorAll('h1').forEach(el => {
+        el.style.fontSize = `${baseSize * 3}px`;
+      });
+      document.querySelectorAll('h2').forEach(el => {
+        el.style.fontSize = `${baseSize * 2.5}px`;
+      });
+      document.querySelectorAll('h3').forEach(el => {
+        el.style.fontSize = `${baseSize * 1.75}px`;
+      });
+      document.querySelectorAll('p, a, label, button').forEach(el => {
+        el.style.fontSize = `${baseSize}px`;
+      });
+
+      // Update editable text content
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+      
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      
+      const aboutTitle = document.getElementById('about-title');
+      if (aboutTitle) aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+      
+      const aboutDescription = document.getElementById('about-description');
+      if (aboutDescription) aboutDescription.textContent = config.about_description || defaultConfig.about_description;
+      
+      const roomsTitle = document.getElementById('rooms-title');
+      if (roomsTitle) roomsTitle.textContent = config.rooms_title || defaultConfig.rooms_title;
+      
+      const servicesTitle = document.getElementById('services-title');
+      if (servicesTitle) servicesTitle.textContent = config.services_title || defaultConfig.services_title;
+      
+      const eventsTitle = document.getElementById('events-title');
+      if (eventsTitle) eventsTitle.textContent = config.events_title || defaultConfig.events_title;
+      
+      const contactTitle = document.getElementById('contact-title');
+      if (contactTitle) contactTitle.textContent = config.contact_title || defaultConfig.contact_title;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['about_title', config.about_title || defaultConfig.about_title],
+        ['about_description', config.about_description || defaultConfig.about_description],
+        ['rooms_title', config.rooms_title || defaultConfig.rooms_title],
+        ['services_title', config.services_title || defaultConfig.services_title],
+        ['events_title', config.events_title || defaultConfig.events_title],
+        ['contact_title', config.contact_title || defaultConfig.contact_title]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Section Navigation System
+    const sections = ['home', 'about', 'rooms', 'services', 'events', 'gallery', 'offers', 'reviews', 'contact'];
+    const sidebarMenu = document.getElementById('sidebar-menu');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const menuToggle = document.getElementById('menu-toggle');
+    const closeSidebar = document.getElementById('close-sidebar');
+
+    // Open sidebar
+    menuToggle.addEventListener('click', () => {
+      sidebarMenu.classList.add('active');
+      sidebarOverlay.classList.add('active');
+    });
+
+    // Close sidebar
+    closeSidebar.addEventListener('click', () => {
+      sidebarMenu.classList.remove('active');
+      sidebarOverlay.classList.remove('active');
+    });
+
+    sidebarOverlay.addEventListener('click', () => {
+      sidebarMenu.classList.remove('active');
+      sidebarOverlay.classList.remove('active');
+    });
+
+    // Handle section navigation
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        
+        // Hide all sections first
+        sections.forEach(sectionId => {
+          const section = document.getElementById(sectionId);
+          if (section) {
+            section.classList.add('hidden');
+          }
+        });
+
+        // Show target section
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.classList.remove('hidden');
+          // Smooth scroll to top
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Close sidebar
+        sidebarMenu.classList.remove('active');
+        sidebarOverlay.classList.remove('active');
+      });
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Booking Modal Functions
+    const bookingModal = document.getElementById('booking-modal');
+    const bookingForm = document.getElementById('booking-form');
+    const bookingSuccess = document.getElementById('booking-success');
+    const closeBookingBtn = document.getElementById('close-booking');
+    const cancelBookingBtn = document.getElementById('cancel-booking');
+    const bookRoomHero = document.getElementById('book-room-hero');
+    const bookNowSidebar = document.getElementById('book-now-sidebar');
+
+    // Open booking modal
+    function openBookingModal() {
+      bookingModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close booking modal
+    function closeBookingModal() {
+      bookingModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    bookRoomHero.addEventListener('click', openBookingModal);
+    bookNowSidebar.addEventListener('click', () => {
+      sidebarMenu.classList.remove('active');
+      sidebarOverlay.classList.remove('active');
+      openBookingModal();
+    });
+    closeBookingBtn.addEventListener('click', closeBookingModal);
+    cancelBookingBtn.addEventListener('click', closeBookingModal);
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) {
+        closeBookingModal();
+      }
+    });
+
+    // Price Calculation System
+    const roomTypeSelect = document.getElementById('room-type');
+    const numGuestsSelect = document.getElementById('num-guests');
+    const checkInInput = document.getElementById('check-in');
+    const checkOutInput = document.getElementById('check-out');
+    const priceSummary = document.getElementById('price-summary');
+
+    const GUEST_FEE_PER_NIGHT = 2000; // 2000 DA per extra guest per night
+    const BASE_GUESTS = 2; // Base price includes 2 guests
+
+    function calculatePrice() {
+      const roomType = roomTypeSelect.options[roomTypeSelect.selectedIndex];
+      const basePrice = parseInt(roomType.dataset.price) || 0;
+      const numGuests = parseInt(numGuestsSelect.value) || 0;
+      const checkIn = new Date(checkInInput.value);
+      const checkOut = new Date(checkOutInput.value);
+
+      // Validate inputs
+      if (!basePrice || !numGuests || !checkInInput.value || !checkOutInput.value) {
+        priceSummary.classList.add('hidden');
+        return;
+      }
+
+      // Calculate nights
+      const timeDiff = checkOut - checkIn;
+      const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+      if (nights <= 0) {
+        priceSummary.classList.add('hidden');
+        return;
+      }
+
+      // Calculate extra guests fee
+      const extraGuests = Math.max(0, numGuests - BASE_GUESTS);
+      const guestFeePerNight = extraGuests * GUEST_FEE_PER_NIGHT;
+      const totalGuestFee = guestFeePerNight * nights;
+
+      // Calculate total
+      const roomTotal = basePrice * nights;
+      const grandTotal = roomTotal + totalGuestFee;
+
+      // Update summary
+      document.getElementById('summary-room').textContent = roomType.text.split('(')[0].trim();
+      document.getElementById('summary-guests').textContent = numGuests === 5 ? '5+' : numGuests;
+      document.getElementById('summary-nights').textContent = nights;
+      document.getElementById('summary-price-per-night').textContent = basePrice.toLocaleString() + ' DA';
+      
+      if (extraGuests > 0) {
+        document.getElementById('summary-guest-fee').textContent = 
+          `${extraGuests} guest${extraGuests > 1 ? 's' : ''} × ${nights} night${nights > 1 ? 's' : ''} = ${totalGuestFee.toLocaleString()} DA`;
+      } else {
+        document.getElementById('summary-guest-fee').textContent = '0 DA';
+      }
+      
+      document.getElementById('summary-total').textContent = grandTotal.toLocaleString() + ' DA';
+
+      // Show summary
+      priceSummary.classList.remove('hidden');
+    }
+
+    // Add event listeners for price calculation
+    roomTypeSelect.addEventListener('change', calculatePrice);
+    numGuestsSelect.addEventListener('change', calculatePrice);
+    checkInInput.addEventListener('change', calculatePrice);
+    checkOutInput.addEventListener('change', calculatePrice);
+
+    // Handle booking form submission
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = bookingForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span>جاري الإرسال...</span>';
+      submitBtn.disabled = true;
+      
+      // Collect form data
+      const formData = {
+        timestamp: new Date().toISOString(),
+        fullName: document.getElementById('guest-name').value,
+        email: document.getElementById('guest-email').value,
+        phone: document.getElementById('guest-phone').value,
+        country: document.getElementById('guest-country').value,
+        checkIn: document.getElementById('check-in').value,
+        checkOut: document.getElementById('check-out').value,
+        numGuests: document.getElementById('num-guests').value,
+        roomType: document.getElementById('room-type').options[document.getElementById('room-type').selectedIndex].text,
+        totalPrice: document.getElementById('summary-total').textContent,
+        specialRequests: document.getElementById('special-requests').value
+      };
+      
+      // Send to Google Sheets
+      await sendToGoogleSheets(GOOGLE_SHEETS_CONFIG.bookingFormUrl, formData);
+      
+      // Show success message
+      bookingForm.classList.add('hidden');
+      priceSummary.classList.add('hidden');
+      bookingSuccess.classList.remove('hidden');
+      
+      setTimeout(() => {
+        closeBookingModal();
+        bookingForm.classList.remove('hidden');
+        bookingSuccess.classList.add('hidden');
+        bookingForm.reset();
+        priceSummary.classList.add('hidden');
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      }, 3000);
+    });
+
+    // Quote form submission
+    const quoteForm = document.getElementById('quote-form');
+    const quoteSuccess = document.getElementById('quote-success');
+    
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = quoteForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span>جاري الإرسال...</span>';
+      submitBtn.disabled = true;
+      
+      // Collect form data
+      const formData = {
+        timestamp: new Date().toISOString(),
+        companyName: document.getElementById('company-name').value,
+        eventType: document.getElementById('event-type').options[document.getElementById('event-type').selectedIndex].text,
+        attendees: document.getElementById('attendees').value,
+        eventDate: document.getElementById('event-date').value,
+        message: document.getElementById('message').value
+      };
+      
+      // Send to Google Sheets
+      await sendToGoogleSheets(GOOGLE_SHEETS_CONFIG.eventsFormUrl, formData);
+      
+      quoteSuccess.classList.remove('hidden');
+      quoteForm.reset();
+      submitBtn.innerHTML = originalBtnText;
+      submitBtn.disabled = false;
+      
+      setTimeout(() => {
+        quoteSuccess.classList.add('hidden');
+      }, 5000);
+    });
+
+    // Contact form submission
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccess = document.getElementById('contact-success');
+    
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span>جاري الإرسال...</span>';
+      submitBtn.disabled = true;
+      
+      // Collect form data
+      const formData = {
+        timestamp: new Date().toISOString(),
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        message: document.getElementById('contact-message').value
+      };
+      
+      // Send to Google Sheets
+      await sendToGoogleSheets(GOOGLE_SHEETS_CONFIG.contactFormUrl, formData);
+      
+      contactSuccess.classList.remove('hidden');
+      contactForm.reset();
+      submitBtn.innerHTML = originalBtnText;
+      submitBtn.disabled = false;
+      
+      setTimeout(() => {
+        contactSuccess.classList.add('hidden');
+      }, 5000);
+    });
+
+    // Navbar scroll effect
+    let lastScroll = 0;
+    const nav = document.getElementById('main-nav');
+    
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        nav.classList.add('nav-blur');
+      } else {
+        nav.classList.remove('nav-blur');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Room Booking System
+    const GUEST_FEE_PER_NIGHT_ROOM = 2000;
+    const BASE_GUESTS_ROOM = 2;
+
+    document.querySelectorAll('.room-book-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const roomCard = this.closest('.room-card');
+        const bookingForm = roomCard.querySelector('.room-booking-form');
+        
+        // Close all other booking forms
+        document.querySelectorAll('.room-booking-form').forEach(form => {
+          if (form !== bookingForm) {
+            form.classList.add('hidden');
+          }
+        });
+        
+        // Toggle this booking form
+        bookingForm.classList.toggle('hidden');
+        
+        // Scroll to form
+        if (!bookingForm.classList.contains('hidden')) {
+          setTimeout(() => {
+            bookingForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 100);
+        }
+      });
+    });
+
+    // Cancel booking buttons
+    document.querySelectorAll('.room-cancel-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const bookingForm = this.closest('.room-booking-form');
+        bookingForm.classList.add('hidden');
+        
+        // Reset form
+        const card = this.closest('.room-card');
+        card.querySelectorAll('input, select').forEach(input => {
+          input.value = '';
+        });
+        card.querySelector('.room-price-summary').classList.add('hidden');
+        card.querySelector('.room-confirm-btn').disabled = true;
+        card.querySelector('.room-confirm-btn').style.opacity = '0.5';
+      });
+    });
+
+    // Calculate price for each room card
+    document.querySelectorAll('.room-card').forEach(card => {
+      const bookBtn = card.querySelector('.room-book-btn');
+      const basePrice = parseInt(bookBtn.dataset.price);
+      const roomName = bookBtn.dataset.name;
+      
+      const checkInInput = card.querySelector('.room-check-in');
+      const checkOutInput = card.querySelector('.room-check-out');
+      const guestsSelect = card.querySelector('.room-num-guests');
+      const priceSummary = card.querySelector('.room-price-summary');
+      const confirmBtn = card.querySelector('.room-confirm-btn');
+      
+      function calculateRoomPrice() {
+        const guestName = card.querySelector('.room-guest-name').value;
+        const guestEmail = card.querySelector('.room-guest-email').value;
+        const guestPhone = card.querySelector('.room-guest-phone').value;
+        const checkIn = checkInInput.value;
+        const checkOut = checkOutInput.value;
+        const numGuests = parseInt(guestsSelect.value) || 0;
+        
+        // Check if all required fields are filled
+        if (!guestName || !guestEmail || !guestPhone || !checkIn || !checkOut || !numGuests) {
+          priceSummary.classList.add('hidden');
+          confirmBtn.disabled = true;
+          confirmBtn.style.opacity = '0.5';
+          return;
+        }
+        
+        // Calculate nights
+        const checkInDate = new Date(checkIn);
+        const checkOutDate = new Date(checkOut);
+        const timeDiff = checkOutDate - checkInDate;
+        const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        
+        if (nights <= 0) {
+          priceSummary.classList.add('hidden');
+          confirmBtn.disabled = true;
+          confirmBtn.style.opacity = '0.5';
+          return;
+        }
+        
+        // Calculate extra guests fee
+        const extraGuests = Math.max(0, numGuests - BASE_GUESTS_ROOM);
+        const guestFeePerNight = extraGuests * GUEST_FEE_PER_NIGHT_ROOM;
+        const totalGuestFee = guestFeePerNight * nights;
+        
+        // Calculate total
+        const roomTotal = basePrice * nights;
+        const grandTotal = roomTotal + totalGuestFee;
+        
+        // Update summary
+        card.querySelector('.room-nights').textContent = nights;
+        card.querySelector('.room-guests').textContent = numGuests === 5 ? '5+' : numGuests;
+        card.querySelector('.room-subtotal').textContent = roomTotal.toLocaleString() + ' DA';
+        
+        if (extraGuests > 0) {
+          card.querySelector('.room-guest-fee').textContent = 
+            `${totalGuestFee.toLocaleString()} DA`;
+        } else {
+          card.querySelector('.room-guest-fee').textContent = '0 DA';
+        }
+        
+        card.querySelector('.room-total').textContent = grandTotal.toLocaleString() + ' DA';
+        
+        // Show summary and enable button
+        priceSummary.classList.remove('hidden');
+        confirmBtn.disabled = false;
+        confirmBtn.style.opacity = '1';
+      }
+      
+      // Add event listeners
+      card.querySelector('.room-guest-name').addEventListener('input', calculateRoomPrice);
+      card.querySelector('.room-guest-email').addEventListener('input', calculateRoomPrice);
+      card.querySelector('.room-guest-phone').addEventListener('input', calculateRoomPrice);
+      checkInInput.addEventListener('change', calculateRoomPrice);
+      checkOutInput.addEventListener('change', calculateRoomPrice);
+      guestsSelect.addEventListener('change', calculateRoomPrice);
+      
+      // Confirm booking
+      confirmBtn.addEventListener('click', async function() {
+        const guestName = card.querySelector('.room-guest-name').value;
+        const total = card.querySelector('.room-total').textContent;
+        
+        // Show loading state
+        const originalBtnText = this.innerHTML;
+        this.innerHTML = '<span>جاري الإرسال...</span>';
+        this.disabled = true;
+        
+        // Collect form data
+        const formData = {
+          timestamp: new Date().toISOString(),
+          roomType: roomName,
+          fullName: guestName,
+          email: card.querySelector('.room-guest-email').value,
+          phone: card.querySelector('.room-guest-phone').value,
+          checkIn: checkInInput.value,
+          checkOut: checkOutInput.value,
+          numGuests: guestsSelect.value,
+          totalPrice: total
+        };
+        
+        // Send to Google Sheets
+        await sendToGoogleSheets(GOOGLE_SHEETS_CONFIG.bookingFormUrl, formData);
+        
+        // Create success message
+        const bookingForm = card.querySelector('.room-booking-form');
+        const successMsg = document.createElement('div');
+        successMsg.className = 'p-6 text-center glass-card rounded-lg';
+        successMsg.innerHTML = `
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mx-auto mb-3" style="color: var(--pastel-blue);">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <h4 class="font-serif text-xl font-bold mb-2" style="color: var(--dark-text);">تم تأكيد الحجز!</h4>
+          <p class="text-sm mb-1" style="color: var(--dark-text); opacity: 0.8;">شكراً ${guestName}</p>
+          <p class="text-sm" style="color: var(--dark-text); opacity: 0.6;">المجموع: ${total}</p>
+        `;
+        
+        bookingForm.innerHTML = '';
+        bookingForm.appendChild(successMsg);
+        bookingForm.classList.remove('hidden');
+        
+        // Reset after 4 seconds
+        setTimeout(() => {
+          bookingForm.classList.add('hidden');
+          location.reload();
+        }, 4000);
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c598d49a6b544f4',t:'MTc2OTY5ODMzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
